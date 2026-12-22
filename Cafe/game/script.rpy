@@ -2,6 +2,8 @@
 define SHIFT_TIME = 60
 define PATIENCE_MAX = 10
 
+# Клиенты
+define client_names = ["Мику", "Чимин", "Коррин", "Лара Крофт", "Джинкс"]
 # Меню
 define menu_items = ["Капучино", "Латте", "Американо", "Эспрессо", "Чизкейк", "Брауни", "Наполеон", "Тирамису"]
 define item_files = {"Капучино": "cappuccino", "Латте": "latte", "Американо": "americano", "Эспрессо": "espresso", "Чизкейк": "cheesecake", "Брауни": "brownie", "Наполеон": "napoleon", "Тирамису": "tiramisu"}
@@ -15,6 +17,9 @@ default selected = []
 default satisfied_client = 0
 default dissatisfied_client = 0
 define TEXT_DARK = "#4a2a14"
+default client_idx = -1
+default client_name = ""
+default client_img = "images/client_1.png"
 
 # Поворот текста (для имени)
 transform tilt(angle):
@@ -25,11 +30,16 @@ init python:
     import random
 
     def new_order(): # Новый заказ
-        global order, selected, patience
+        global order, selected, patience, client_idx, client_name, client_img
         count = random.randint(1, 3)
         order = random.sample(menu_items, count)
         selected = []
         patience = PATIENCE_MAX
+
+        others = [i for i in range(len(client_names)) if i != client_idx]
+        client_idx = random.choice(others)
+        client_name = client_names[client_idx]
+        client_img = "images/client_%d.png" % (client_idx + 1)
 
     def toggle_item(name): # Клик по меню
         if name in selected:
