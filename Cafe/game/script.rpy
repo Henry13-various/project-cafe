@@ -88,7 +88,7 @@ screen cashier():
 
     # Слои
     add "images/table_bg.jpg"
-    add "images/client_1.png" xpos 1100 ypos 50
+    add client_img xpos 1100 ypos 50
     add "images/ui_front.png" xpos 1035 ypos 612
 
     # Верхнее табло (Время и Очки)
@@ -96,7 +96,7 @@ screen cashier():
     text "[score]" xpos 715 ypos 40 size 50 color TEXT_DARK
 
     # Диалоговое окно
-    text "Клиент" xcenter 1180 ycenter 675 size 44 color "#ffffff" at tilt(-4)
+    text client_name xcenter 1180 ycenter 665 size 44 color "#ffffff" at tilt(-4)
     text order_phrase() xpos 1110 ypos 735 xsize 680 size 46 color TEXT_DARK
     text "[patience]" xcenter 1835 ycenter 935 size 80 color TEXT_DARK
 
