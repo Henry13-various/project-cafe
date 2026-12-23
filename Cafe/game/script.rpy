@@ -3,7 +3,7 @@ define SHIFT_TIME = 60
 define PATIENCE_MAX = 10
 
 # Клиенты
-define client_names = ["Мику", "Чимин", "Коррин", "Лара Крофт", "Джинкс"]
+define client_names = ["Ава", "Джая", "Рут", "Ксантея", "Дмитрий", "Веспер", "Анна", "Ренато", "Микаэль", "Радха", "Лэйн", "Луна", "Мейсса", "Айла", "Вера", "Одри", "Хлоя", "Эмбер", "Райна", "Ясмин"]
 # Меню
 define menu_items = ["Капучино", "Латте", "Американо", "Эспрессо", "Чизкейк", "Брауни", "Наполеон", "Тирамису"]
 define item_files = {"Капучино": "cappuccino", "Латте": "latte", "Американо": "americano", "Эспрессо": "espresso", "Чизкейк": "cheesecake", "Брауни": "brownie", "Наполеон": "napoleon", "Тирамису": "tiramisu"}
@@ -88,7 +88,7 @@ screen cashier():
 
     # Слои
     add "images/table_bg.jpg"
-    add client_img xpos 1100 ypos 50
+    add client_img xpos 1100 ypos 10
     add "images/ui_front.png" xpos 1035 ypos 612
 
     # Верхнее табло (Время и Очки)
@@ -96,7 +96,7 @@ screen cashier():
     text "[score]" xpos 715 ypos 40 size 50 color TEXT_DARK
 
     # Диалоговое окно
-    text client_name xcenter 1180 ycenter 665 size 44 color "#ffffff" at tilt(-4)
+    text client_name xcenter 1180 ycenter 675 size 44 color "#ffffff" at tilt(-4)
     text order_phrase() xpos 1110 ypos 735 xsize 680 size 46 color TEXT_DARK
     text "[patience]" xcenter 1835 ycenter 935 size 80 color TEXT_DARK
 
