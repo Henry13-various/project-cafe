@@ -1146,32 +1146,39 @@ style help_label_text:
 
 screen confirm(message, yes_action, no_action):
 
-    ## Гарантирует, что другие экраны будут недоступны, пока показан этот экран.
     modal True
-
     zorder 200
-
     style_prefix "confirm"
 
     add "gui/overlay/confirm.png"
 
+    key "game_menu" action no_action
+
     frame:
+        background Solid("#7b624c")
+        padding (6, 6)
+        xalign 0.5
+        yalign 0.5
 
-        vbox:
-            xalign .5
-            yalign .5
-            spacing 45
+        frame:
+            background Solid("#f4eddd")
+            padding (60, 60)
 
-            label _(message):
-                style "confirm_prompt"
+            vbox:
                 xalign 0.5
+                yalign 0.5
+                spacing 45
 
-            hbox:
-                xalign 0.5
-                spacing 150
+                label _(message):
+                    style "confirm_prompt"
+                    xalign 0.5
 
-                textbutton _("Да") action yes_action
-                textbutton _("Нет") action no_action
+                hbox:
+                    xalign 0.5
+                    spacing 150
+
+                    textbutton _("Да") action yes_action
+                    textbutton _("Нет") action no_action
 
     ## Правый клик и Esc, как ответ "Нет".
     key "game_menu" action no_action

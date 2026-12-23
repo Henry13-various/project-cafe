@@ -29,6 +29,29 @@ transform tilt(angle):
 init python:
     import random
 
+    # Отключение встроенных горячих клавиш
+    for action in [
+        "game_menu",
+        "rollback",
+        "rollforward",
+        "skip",
+        "toggle_skip",
+        "fast_skip",
+        "hide_windows",
+        "screenshot",
+        "self_voicing",
+        "accessibility",
+        "help",
+        "focus_left",
+        "focus_right",
+        "focus_up",
+        "focus_down",
+    ]:
+        config.keymap[action] = []
+
+    config.keymap["button_select"] = ["mouseup_1"]
+    config.keymap["dismiss"] = ["mouseup_1"]
+
     def new_order(): # Новый заказ
         global order, selected, patience, client_idx, client_name, client_img
         count = random.randint(1, 3)

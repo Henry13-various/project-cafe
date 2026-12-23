@@ -26,7 +26,7 @@ define config.check_conflicting_properties = True
 ## Цвета текста в интерфейсе.
 
 ## Акцентный цвет используется в заголовках и для выделения текста.
-define gui.accent_color = '#336600'
+define gui.accent_color = '#442918'
 
 ## Цвет, используемый в текстовой кнопке, когда она не выбрана и не наведена.
 define gui.idle_color = '#707070'
@@ -36,7 +36,7 @@ define gui.idle_color = '#707070'
 define gui.idle_small_color = '#606060'
 
 ## Цвет, используемый в кнопках и панелях, когда они наведены.
-define gui.hover_color = '#336600'
+define gui.hover_color = '#442918'
 
 ## Цвет, используемый в текстовой кнопке, когда она выбрана, но не наведена.
 ## Кнопка может быть выбрана, если таково значение в текущем экране или в
@@ -48,8 +48,8 @@ define gui.insensitive_color = '#7070707f'
 
 ## Цвета, используемые для незаполненных частей панелей. Они не используются
 ## напрямую, а только при повторной генерации файлов изображений панели.
-define gui.muted_color = '#84a366'
-define gui.hover_muted_color = '#adc199'
+define gui.muted_color = '#7a614c'
+define gui.hover_muted_color = '#7a614c'
 
 ## Цвета, используемые в тексте диалогов и меню выбора.
 define gui.text_color = '#404040'
