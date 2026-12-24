@@ -133,7 +133,8 @@ init python:
 
 # Экран Кассы (Основной геймплей)
 screen cashier():
-    timer 1.0 repeat True action Function(tick)
+    if not renpy.get_screen("pause_menu"):
+        timer 1.0 repeat True action Function(tick)
 
     # Слои
     add "images/table_bg.jpg"
@@ -168,6 +169,61 @@ screen cashier():
         text_hover_color "#ffd9a0"
         text_outlines [(3, "#000000", 0, 0)]
         action Function(serve)
+
+    # Пауза
+    imagebutton:
+        xpos 1776
+        ypos 655
+        idle "images/pause.png"
+        action Show("pause_menu", transition=dissolve)
+
+# Пауза
+screen pause_menu():
+
+    modal True
+    zorder 100
+
+    add Solid("#000000b3")
+
+    frame:
+        background Solid("#f3ecdc")
+        xalign 0.5
+        yalign 0.5
+        padding (60, 50)
+
+        vbox:
+            spacing 25
+
+            textbutton ("Музыка: Выкл" if preferences.get_mute("music") else "Музыка: Вкл"):
+                style "pause_button"
+                text_style "how_button_text"
+                action Preference("music mute", "toggle")
+
+            textbutton ("Звуки: Выкл" if preferences.get_mute("sfx") else "Звуки: Вкл"):
+                style "pause_button"
+                text_style "how_button_text"
+                action Preference("sound mute", "toggle")
+
+            textbutton "Как играть?":
+                style "pause_button"
+                text_style "how_button_text"
+                action ShowMenu("how_to_play")
+
+            textbutton "Закончить смену досрочно":
+                style "pause_button"
+                text_style "how_button_text"
+                background Solid("#a61c2b")
+                hover_background Solid("#c4303f")
+                action [Hide("pause_menu"), Return()]
+
+            textbutton "Продолжить":
+                style "pause_button"
+                text_style "how_button_text"
+                action Hide("pause_menu", transition=dissolve)
+
+
+style pause_button is how_button:
+    xsize 700
 
 # Экран с результатами
 screen results():
