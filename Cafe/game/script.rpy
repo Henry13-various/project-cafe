@@ -2,9 +2,7 @@
 define SHIFT_TIME = 60
 define PATIENCE_MAX = 10
 
-# Громкость
-define config.default_music_volume = 0.5
-define config.default_sfx_volume = 1.0
+define config.main_menu_music = "audio/menu.mp3"
 
 # Результаты, штампы
 define RANK_S = 100
@@ -33,6 +31,7 @@ default selected = []
 default satisfied_client = 0
 default dissatisfied_client = 0
 define TEXT_DARK = "#4a2a14"
+define MENU_COLOR = "#4d2614"
 default client_idx = -1
 default client_name = ""
 default client_img = "images/client_1.png"
@@ -209,6 +208,9 @@ label start:
     $ satisfied_client = 0
     $ dissatisfied_client = 0
     $ new_order()
-    call screen cashier
+    play music "audio/bgm.mp3" fadein 1.0 loop volume 0.5 if_changed
+    call screen cashier with dissolve
+    stop music fadeout 0.5
+    play sound "audio/bell.mp3" volume 0.8
     call screen results
     return

@@ -350,31 +350,127 @@ style navigation_button_text:
 ## https://www.renpy.org/doc/html/screen_special.html#main-menu
 
 screen main_menu():
-
-    ## Этот тег гарантирует, что любой другой экран меню будет заменён.
     tag menu
 
-    add gui.main_menu_background
+    add "images/main_menu.png"
 
-    ## Эта пустая рамка затеняет главное меню.
+    textbutton "начать смену":
+        xpos 66
+        ypos 380
+        text_size 52
+        text_color MENU_COLOR
+        text_hover_color "#c8742b"
+        action Start()
+
+    textbutton "как играть?":
+        xpos 66
+        ypos 455
+        text_size 52
+        text_color MENU_COLOR
+        text_hover_color "#c8742b"
+        action ShowMenu("how_to_play")
+
+    textbutton "об игре":
+        xpos 66
+        ypos 530
+        text_size 52
+        text_color MENU_COLOR
+        text_hover_color "#c8742b"
+        action ShowMenu("about")
+
+screen info_page(title_text, body_text):
+    tag menu
+    modal True
+    key "K_ESCAPE" action Return()
+
+    add Solid("#7a614c")
+
     frame:
-        style "main_menu_frame"
-
-    ## Оператор use вставляет другой экран внутри данного. Реальное содержимое
-    ## главного меню находится на экране навигации.
-    use navigation
-
-    if gui.show_name:
+        background Solid("#f4eddd")
+        xsize 1500
+        ysize 840
+        xalign 0.5
+        ypos 60
+        padding (70, 50)
 
         vbox:
-            style "main_menu_vbox"
+            spacing 30
+            text title_text size 70 color MENU_COLOR
+            text body_text size 38 color MENU_COLOR xsize 1360
 
-            text "[config.name!t]":
-                style "main_menu_title"
+    textbutton "назад":
+        xpos 210
+        ypos 940
+        text_size 52
+        text_color "#f4eddd"
+        text_hover_color "#ffd9a0"
+        action Return()
 
-            text "[config.version]":
-                style "main_menu_version"
 
+screen how_to_play():
+
+    tag menu
+    modal True
+
+    # True: текст и затемнение видны
+    default show_text = True
+
+    add "images/tutor.png"
+
+    if show_text:
+
+        add Solid("#000000cc")
+
+        vbox:
+            xpos 210
+            ypos 80
+            xsize 1500
+            spacing 35
+
+            text "Как играть?":
+                size 75
+                color "#f3ecdc"
+
+            text "К стойке подходит клиент и называет заказ в диалоговом окне." style "how_text"
+
+            text "В меню, нажимайте на карточки блюд, чтобы выбрать их. Повторное нажатие снимает выбор." style "how_text"
+
+            text "Когда нужные блюда выбраны, нажмите «Сдать заказ». Верный заказ приносит 10 очков, неверный отнимает 5." style "how_text"
+
+            text "У каждого клиента есть терпение (Время ожидания). Когда оно доходит до нуля, клиент уходит, и вы теряете 5 очков." style "how_text"
+
+            text "Смена длится ограниченное время. Ваша цель - набрать как можно больше очков за отведённое время." style "how_text"
+
+    hbox:
+        xalign 0.9
+        yalign 0.97
+        spacing 60
+
+        textbutton "Назад":
+            style "how_button"
+            text_style "how_button_text"
+            action Return()
+
+        textbutton ("Скрыть" if show_text else "Показать"):
+            style "how_button"
+            text_style "how_button_text"
+            action ToggleScreenVariable("show_text")
+
+
+style how_text:
+    size 42
+    color "#f3ecdc"
+
+style how_button:
+    background Solid("#4d2816")
+    hover_background Solid("#7a5f4c")
+    xsize 280
+    padding (30, 8)
+
+style how_button_text:
+    size 42
+    color "#f3ecdc"
+    xalign 0.5 
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -547,23 +643,34 @@ style return_button:
 screen about():
 
     tag menu
+    modal True
 
-    ## Этот оператор use вставляет игровое меню внутрь этого экрана. Затем
-    ## вложенный vbox вставляется во viewport внутри экрана game_menu.
-    use game_menu(_("Об игре"), scroll="viewport"):
+    add Solid("#523620")
 
-        style_prefix "about"
+    vbox:
+        xpos 210
+        ypos 80
+        xsize 1500
+        spacing 35
 
-        vbox:
+        text "Об игре":
+            size 75
+            color "#f3ecdc"
 
-            label "[config.name!t]"
-            text _("Версия [config.version!t]\n")
+        text "Эта игра - наш проект по дисциплине 'ТЕХНОЛОГИЯ РАЗРАБОТКИ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ'." style "how_text"
 
-            ## gui.about обычно определено в options.rpy.
-            if gui.about:
-                text "[gui.about!t]\n"
+        text "Состав команды, студенты группы ИП-308: \nСлободян Илья, Потапов Павел, Прохорова Мария." style "how_text"
 
-            text _("Создано с помощью {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
+        text "Создано с помощью Ren'Py [renpy.version_only].\n\n[renpy.license!t]" style "how_text"
+
+    textbutton "Назад":
+        xalign 0.5
+        yalign 0.97
+        style "how_button"
+        text_style "how_button_text"
+        action Return()
+
+## text _("Создано с помощью {a=https://www.renpy.org/}Ren'Py{/a} [renpy.version_only].\n\n[renpy.license!t]")
 
 
 style about_label is gui_label
