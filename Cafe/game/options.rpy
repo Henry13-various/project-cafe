@@ -1,5 +1,5 @@
 ﻿define config.name = _("Cafe")
-define config.version = "1.1"
+define config.version = "1.2"
 define build.name = "Cafe"
 define config.enter_transition = dissolve
 define config.exit_transition = dissolve
