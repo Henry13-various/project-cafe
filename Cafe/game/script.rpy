@@ -2,8 +2,24 @@
 define SHIFT_TIME = 60
 define PATIENCE_MAX = 10
 
+# Громкость
+define config.default_music_volume = 0.5
+define config.default_sfx_volume = 1.0
+
+# Результаты, штампы
+define RANK_S = 100
+define RANK_A = 70
+define RANK_B = 40
+define NUM_COLOR = "#51351f"
+define BTN_COLOR = "#39200f"
+define stamp_files = {"S": "images/stamp_s.png", "A": "images/stamp_a.png", "B": "images/stamp_b.png", "C": "images/stamp_c.png"}
+define stamp_pos = {"S": (150, 671), "A": (138, 674), "B": (259, 665), "C": (639, 704)}
+
 # Клиенты
 define client_names = ["Ава", "Джая", "Рут", "Ксантея", "Дмитрий", "Веспер", "Анна", "Ренато", "Микаэль", "Радха", "Лэйн", "Луна", "Мейсса", "Айла", "Вера", "Одри", "Хлоя", "Эмбер", "Райна", "Ясмин"]
+define request_templates = ["Мне пожалуйста {}.", "Здравствуйте! Можно {}?", "Добрый день! Мне {}, пожалуйста.", "Будьте добры, {}.", "Можно мне {}?", "Если не сложно, {}.", "Мне, пожалуйста, {}. Спасибо!",
+"Привет! Мне {}, пожалуйста.", "Хочу {}, пожалуйста.", "Мне бы {}.", "Возьму {}.", "Давайте {}!", "Ну что, мне {}.", "О, отлично! Мне {}, пожалуйста.", "Дайте, пожалуйста, {}.", "Мне {}, я немного спешу.", 
+"Быстро, пожалуйста: {}.", "Мне {} с собой, пожалуйста.", "Хмм... {}, пожалуйста.", "Так... дайте подумать... {}.", "Пожалуй, возьму {}.", "Что бы такого... Ладно, {}."]
 # Меню
 define menu_items = ["Капучино", "Латте", "Американо", "Эспрессо", "Чизкейк", "Брауни", "Наполеон", "Тирамису"]
 define item_files = {"Капучино": "cappuccino", "Латте": "latte", "Американо": "americano", "Эспрессо": "espresso", "Чизкейк": "cheesecake", "Брауни": "brownie", "Наполеон": "napoleon", "Тирамису": "tiramisu"}
@@ -20,6 +36,7 @@ define TEXT_DARK = "#4a2a14"
 default client_idx = -1
 default client_name = ""
 default client_img = "images/client_1.png"
+default order_template = "Мне пожалуйста {}."
 
 # Поворот текста (для имени)
 transform tilt(angle):
@@ -53,7 +70,7 @@ init python:
     config.keymap["dismiss"] = ["mouseup_1"]
 
     def new_order(): # Новый заказ
-        global order, selected, patience, client_idx, client_name, client_img
+        global order, selected, patience, client_idx, client_name, client_img, order_template
         count = random.randint(1, 3)
         order = random.sample(menu_items, count)
         selected = []
@@ -63,6 +80,7 @@ init python:
         client_idx = random.choice(others)
         client_name = client_names[client_idx]
         client_img = "images/client_%d.png" % (client_idx + 1)
+        order_template = random.choice(request_templates)
 
     def toggle_item(name): # Клик по меню
         if name in selected:
@@ -97,13 +115,22 @@ init python:
     def fmt_time(t): # Формат таймера смены
         return "%d:%02d" % (t // 60, t % 60)
 
-    def order_phrase(): # Реплика клиента
+    def order_phrase():
         names = [n.lower() for n in order]
         if len(names) == 1:
             s = names[0]
         else:
             s = ", ".join(names[:-1]) + " и " + names[-1]
-        return "Мне пожалуйста " + s + "."
+        return order_template.format(s)
+
+    def get_rank():
+        if score >= RANK_S:
+            return "S"
+        if score >= RANK_A:
+            return "A"
+        if score >= RANK_B:
+            return "B"
+        return "C"
 
 # Экран Кассы (Основной геймплей)
 screen cashier():
@@ -145,16 +172,35 @@ screen cashier():
 
 # Экран с результатами
 screen results():
-    add Solid("#F3ECDD")
-    vbox:
-        xalign 0.5
-        yalign 0.5
-        spacing 30
-        text "Смена окончена!" size 70 color TEXT_DARK
-        text "Итоговые очки: [score]" color TEXT_DARK
-        text "Довольных клиентов: [satisfied_client]" color TEXT_DARK
-        text "Недовольных клиентов: [dissatisfied_client]" color TEXT_DARK
-        textbutton "Сыграть снова" action Jump("start") text_color TEXT_DARK text_hover_color "#C8742B"
+    key "K_ESCAPE" action Quit(confirm=True)
+
+    $ rank = get_rank()
+    $ served = satisfied_client + dissatisfied_client
+
+    add "images/results_bg.png"
+
+    text "[served]" xpos 750 ypos 235 size 70 color NUM_COLOR
+    text "[satisfied_client]" xpos 798 ypos 355 size 70 color NUM_COLOR
+    text "[dissatisfied_client]" xpos 798 ypos 440 size 70 color NUM_COLOR
+    text "[score]" xpos 562 ypos 575 size 70 color NUM_COLOR
+
+    add stamp_files[rank] xpos stamp_pos[rank][0] ypos stamp_pos[rank][1]
+
+    textbutton "сыграть снова":
+        xpos 1100
+        ypos 905
+        text_size 52
+        text_color BTN_COLOR
+        text_hover_color "#c8742b"
+        action Jump("start")
+
+    textbutton "в меню":
+        xpos 1606
+        ypos 905
+        text_size 52
+        text_color BTN_COLOR
+        text_hover_color "#c8742b"
+        action MainMenu(confirm=False)
 
 # Запуск игры
 label start:
