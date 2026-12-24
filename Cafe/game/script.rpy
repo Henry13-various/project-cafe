@@ -2,9 +2,7 @@
 define SHIFT_TIME = 60
 define PATIENCE_MAX = 10
 
-# Громкость
-define config.default_music_volume = 0.5
-define config.default_sfx_volume = 1.0
+define config.main_menu_music = "audio/menu.mp3"
 
 # Результаты, штампы
 define RANK_S = 100
@@ -33,6 +31,7 @@ default selected = []
 default satisfied_client = 0
 default dissatisfied_client = 0
 define TEXT_DARK = "#4a2a14"
+define MENU_COLOR = "#4d2614"
 default client_idx = -1
 default client_name = ""
 default client_img = "images/client_1.png"
@@ -134,7 +133,8 @@ init python:
 
 # Экран Кассы (Основной геймплей)
 screen cashier():
-    timer 1.0 repeat True action Function(tick)
+    if not renpy.get_screen("pause_menu"):
+        timer 1.0 repeat True action Function(tick)
 
     # Слои
     add "images/table_bg.jpg"
@@ -169,6 +169,61 @@ screen cashier():
         text_hover_color "#ffd9a0"
         text_outlines [(3, "#000000", 0, 0)]
         action Function(serve)
+
+    # Пауза
+    imagebutton:
+        xpos 1776
+        ypos 655
+        idle "images/pause.png"
+        action Show("pause_menu", transition=dissolve)
+
+# Пауза
+screen pause_menu():
+
+    modal True
+    zorder 100
+
+    add Solid("#000000b3")
+
+    frame:
+        background Solid("#f3ecdc")
+        xalign 0.5
+        yalign 0.5
+        padding (60, 50)
+
+        vbox:
+            spacing 25
+
+            textbutton ("Музыка: Выкл" if preferences.get_mute("music") else "Музыка: Вкл"):
+                style "pause_button"
+                text_style "how_button_text"
+                action Preference("music mute", "toggle")
+
+            textbutton ("Звуки: Выкл" if preferences.get_mute("sfx") else "Звуки: Вкл"):
+                style "pause_button"
+                text_style "how_button_text"
+                action Preference("sound mute", "toggle")
+
+            textbutton "Как играть?":
+                style "pause_button"
+                text_style "how_button_text"
+                action ShowMenu("how_to_play")
+
+            textbutton "Закончить смену досрочно":
+                style "pause_button"
+                text_style "how_button_text"
+                background Solid("#a61c2b")
+                hover_background Solid("#c4303f")
+                action [Hide("pause_menu"), Return()]
+
+            textbutton "Продолжить":
+                style "pause_button"
+                text_style "how_button_text"
+                action Hide("pause_menu", transition=dissolve)
+
+
+style pause_button is how_button:
+    xsize 700
 
 # Экран с результатами
 screen results():
@@ -209,6 +264,9 @@ label start:
     $ satisfied_client = 0
     $ dissatisfied_client = 0
     $ new_order()
-    call screen cashier
+    play music "audio/bgm.mp3" fadein 1.0 loop volume 0.5 if_changed
+    call screen cashier with dissolve
+    stop music fadeout 0.5
+    play sound "audio/bell.mp3" volume 0.8
     call screen results
     return

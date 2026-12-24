@@ -24,7 +24,7 @@ define gui.show_name = True
 
 ## Версия игры.
 
-define config.version = "1.0"
+define config.version = "1.1"
 
 
 ## Текст в экране "Об игре". Поместите текст между тройными кавычками. Для
